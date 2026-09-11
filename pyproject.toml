@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stylish-figures"
+version = "0.1.0"
+description = "Personal scientific plotting style and editable SVG export helpers"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "David W. Kastner"}]
+dependencies = ["matplotlib>=3.6,<4", "lxml>=4.9", "tinycss2>=1.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "build>=1"]
+
+[project.urls]
+Repository = "https://github.com/davidkastner/stylish-figures"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+stylish_figures = ["styles/*.mplstyle"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

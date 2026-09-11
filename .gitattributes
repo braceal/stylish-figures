@@ -1,0 +1,3 @@
+docs/gallery/* linguist-generated=true
+# Matplotlib leaves whitespace inside generated multiline path attributes.
+docs/gallery/*.svg -whitespace

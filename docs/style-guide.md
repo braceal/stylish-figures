@@ -1,0 +1,100 @@
+# Style guide
+
+The initial defaults come from existing quantumAllostery/pyQMMM plotting code
+and subsequent figure review. This document records the selected conventions;
+it does not claim every historical plot used exactly these settings.
+
+## Typography
+
+| Element | Starting point |
+| --- | --- |
+| Font | DejaVu Sans, using an actual bold face |
+| Tick labels | 10 pt, bold |
+| Axis labels and panel titles | 10 pt, bold |
+| Legends | 9 pt; 7-9 pt where space is genuinely limited |
+| Descriptive words | Lowercase, e.g. `relative energy` or `probability density` |
+| Scientific names and symbols | Preserve correct case, primes, and units |
+
+Keep labels concise. Put sample sizes, sampling methods, and detailed analysis
+definitions in the figure caption rather than across the plotting area. Use
+units in parentheses. Repeat x-axis labels under side-by-side panels when that
+makes each panel easier to read. A shared y-axis label is often sufficient.
+
+Use literal labels such as `sample*` and `sample*a`, not mathtext superscript
+fragments, when the asterisk is part of a name. The font's native asterisk is
+already raised. Genuine exponents are different: preserve their meaning and
+use an appropriate Unicode character or the outlined export when necessary.
+
+## Palette
+
+| Name | Hex | Typical role |
+| --- | --- | --- |
+| Blue | `#0000FF` | Primary comparison or trace |
+| Red | `#FF0000` | Second comparison or trace |
+| Orange | `#F68D28` | Additional category |
+| Green | `#00C440` | Additional category; use this specific green |
+| Gray | `#8C8C8C` | Neutral category |
+| Light gray | `#DBDBDB` | Neutral bar fill |
+| Black / white | `#000000` / `#FFFFFF` | Frames, text, references, open fills |
+
+Keep the same category-to-color mapping across panels and related figures.
+Where necessary, reinforce color with open/filled markers or line styles.
+Do not automatically assign every available color to a small plot.
+
+## Frames and ticks
+
+- No grid lines, including faint grids inherited from another style.
+- Black frames: 2 pt. Major ticks: 7 pt long, 2 pt wide, pointing inward.
+- Show ticks on the top and right as well as the bottom and left.
+- Tick-label padding: 5 pt. Minor ticks: 4 pt long, 1.2 pt wide when enabled.
+- Choose tick intervals explicitly from the quantity and range; the style does
+  not enable minor locators or impose a universal numerical interval.
+
+For example, use `MultipleLocator(0.5)` and `MultipleLocator(0.25)` for a
+compact distance axis when those intervals are meaningful. On parity plots,
+use matching limits and ticks on x and y and an equal aspect ratio.
+
+## Layout
+
+Use fixed physical dimensions in inches. A compact single panel often starts
+near 4.35 x 3.0 in; a three-panel row near 7.4 x 3.3 in. These are examples,
+not publication-size requirements. Check the intended final printed size.
+
+Reduce wasted whitespace between panels and between labels and axes, but leave
+enough room that tick labels and legends do not collide. A figure-level legend
+above or below the panels is often better than placing it over the data.
+Use `subplots_adjust` for explicit layouts or a layout engine consistently;
+do not stack competing automatic layout adjustments.
+
+## Plot conventions
+
+**Parity plots:** black equality line; small markers with very thin outlines
+(0.1 pt is a useful starting point). Use opaque markers for small datasets.
+Dense clouds may benefit from low alpha, chosen explicitly for that dataset.
+Do not use one default alpha for everything. Keep all included observations;
+opacity is a visual choice, not a sampling rule. Report what each point means.
+
+**Paired bars:** use a clear pair of colors or an open/filled comparison. Start
+bar axes at zero unless there is an explicit, justified alternative. Define
+the error bars and the independent sampling unit in the caption; SD, SEM, and
+confidence intervals are not interchangeable. Do not add individual points
+unless they improve the intended comparison.
+
+**Line plots:** use approximately 2 pt lines, with direct, stable category
+colors. Explain dashed lines and reference lines in the caption. Do not add
+decorative diagonal hatching or extra lines that resemble error bars.
+
+**Statistics:** choose appropriate precision and meaningful ranges. Correlation
+does not measure agreement by itself, especially across widely separated
+categories. Data inclusion, uncertainty, and scientific interpretation belong
+to the analysis, not to the styling package.
+
+## Applying the defaults
+
+Prefer `with style_context():` for notebooks and reusable code. Use
+`apply_style()` when a script should adopt the settings globally. Both accept
+a dictionary of rcParam overrides. Apply the style before constructing artists.
+The standalone file is `src/stylish_figures/styles/default.mplstyle`.
+
+The style file alone does not repair SVG import. Use the exporter described in
+[exporting.md](exporting.md).

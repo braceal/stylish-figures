@@ -1,0 +1,42 @@
+# Baseline defaults, not a substitute for choosing limits and ticks for the data.
+font.family: DejaVu Sans
+font.weight: bold
+font.size: 10
+axes.labelweight: bold
+axes.titleweight: bold
+axes.labelsize: 10
+axes.titlesize: 10
+axes.linewidth: 2
+axes.edgecolor: black
+axes.facecolor: white
+axes.grid: False
+axes.formatter.use_mathtext: False
+axes.prop_cycle: cycler('color', ['0000FF', 'FF0000', 'F68D28', '00C440'])
+xtick.labelsize: 10
+ytick.labelsize: 10
+xtick.major.pad: 5
+ytick.major.pad: 5
+xtick.major.size: 7
+ytick.major.size: 7
+xtick.major.width: 2
+ytick.major.width: 2
+xtick.minor.size: 4
+ytick.minor.size: 4
+xtick.minor.width: 1.2
+ytick.minor.width: 1.2
+xtick.direction: in
+ytick.direction: in
+xtick.top: True
+xtick.bottom: True
+ytick.left: True
+ytick.right: True
+legend.frameon: False
+legend.fontsize: 9
+lines.linewidth: 2
+patch.linewidth: 1.4
+figure.facecolor: white
+savefig.facecolor: white
+savefig.dpi: 600
+svg.fonttype: none
+pdf.fonttype: 42
+mathtext.fontset: dejavusans
