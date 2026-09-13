@@ -23,9 +23,20 @@ checks literal asterisks, bold labels, units, and a closed frame.
 
 Three panels, four color-coded metrics, eight synthetic pairs per metric in
 each panel. All 96 pairs are included. Both axes use the same limits and ticks;
-the black line is equality. Blue is drawn last to put it in front at overlaps.
+the black line is equality. Markers have no edges; blue's higher drawing order
+keeps it in front at overlaps. The two-column legend is outside the data.
 
-[Editable SVG](gallery/parity_editable.svg) | [Outlined SVG](gallery/parity_outlined.svg)
+This is the selected compact reference: 9 pt axis labels/legend/statistics,
+10 pt ticks and boxed names, repeated centered x labels, and a 1 pt optical
+name adjustment. Each italic `r` and its upright value is a single flowing
+text object. Each correlation pools that panel's 32 synthetic pairs; it is not
+a per-category correlation or a claim of absolute agreement.
+
+The PNG is rasterized from the editable SVG at 600 dpi. The superseded outlined
+parity example was removed; the two other examples still demonstrate optional
+outlined exports. Native import of this regenerated example remains unverified.
+
+[Editable SVG](gallery/parity_editable.svg)
 
 ## Line comparisons
 

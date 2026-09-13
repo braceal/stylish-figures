@@ -12,6 +12,8 @@ from io import BytesIO
 from itertools import groupby
 import math
 from pathlib import Path
+import shutil
+import subprocess
 
 from lxml import etree
 import matplotlib as mpl
@@ -214,6 +216,108 @@ def _normalize_svg(data):
     return etree.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
+def _zero_rotation(value):
+    tokens = [t for t in tinycss2.parse_component_value_list(value) if t.type != "whitespace"]
+    if len(tokens) != 1 or getattr(tokens[0], "name", None) != "rotate":
+        return False
+    args = [t for t in tokens[0].arguments if t.type != "whitespace" and not (t.type == "literal" and t.value == ",")]
+    return len(args) in (1, 3) and all(t.type == "number" for t in args) and args[0].value == 0
+
+
+def _editable_layout(data, text_runs, text_offsets):
+    """Apply opt-in text adjustments and remove only organizational wrappers."""
+    root = etree.fromstring(data, etree.XMLParser(resolve_entities=False, no_network=True))
+    text_runs, text_offsets = text_runs or {}, text_offsets or {}
+    for gid in text_runs.keys() | text_offsets.keys():
+        matches = [e for e in root.iter() if e.get("id") == gid]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one SVG artist with gid={gid!r}")
+        texts = list(matches[0].iter(SVG + "text"))
+        if len(texts) != 1 or len(texts[0]):
+            raise ValueError(f"Text adjustments require one plain-text artist: {gid!r}")
+        text = texts[0]
+        text.set("id", gid)
+        if matches[0] is not text:
+            matches[0].attrib.pop("id")
+        text.set(XML + "space", "preserve")
+        if gid in text_runs:
+            runs = text_runs[gid]
+            if not runs or "".join(chars for chars, _ in runs) != text.text:
+                raise ValueError(f"Text runs must preserve the entire label: {gid!r}")
+            text.text = None
+            for chars, properties in runs:
+                if set(properties) - {"font-family", "font-style", "font-weight"}:
+                    raise ValueError("Text runs may change only font family, style, or weight")
+                span = etree.SubElement(text, SVG + "tspan", attrib=properties)
+                span.text = chars
+        if gid in text_offsets:
+            dx, dy = text_offsets[gid]
+            if not all(math.isfinite(v) for v in (dx, dy)):
+                raise ValueError("Text offsets must be finite")
+            transforms = [e.get("transform", "") for e in [text, *text.iterancestors()]]
+            if any(t and not _zero_rotation(t) for t in transforms):
+                raise ValueError("Text offsets require unrotated text without inherited transforms")
+            text.set("x", f"{float(text.get('x', '0')) + dx:.9g}")
+            text.set("y", f"{float(text.get('y', '0')) + dy:.9g}")
+            text.attrib.pop("transform", None)
+
+    # Keep the Matplotlib point-sized canvas and matching viewBox. Text sizes
+    # stay in px user units; converting them to pt caused a 0.75 Affinity scale.
+    for text in reversed(list(root.iter())):
+        if text.tag not in (SVG + "text", SVG + "tspan"):
+            continue
+        inherited = {}
+        for ancestor in reversed([text, *text.iterancestors()]):
+            inherited.update({k: v for k, v in ancestor.attrib.items() if k in FONT_PROPERTIES})
+        family = inherited.get("font-family", "").strip("\"'")
+        if family == "DejaVu Sans":
+            bold = inherited.get("font-weight", "400") in ("700", "bold")
+            italic = inherited.get("font-style", "normal") in ("italic", "oblique")
+            suffix = "BoldOblique" if bold and italic else "Bold" if bold else "Oblique" if italic else ""
+            face = "DejaVuSans" + ("-" + suffix if suffix else "")
+            text.set("font-family", f"'{face}', 'DejaVu Sans'")
+        if text.tag == SVG + "text" and _zero_rotation(text.get("transform", "")):
+            text.attrib.pop("transform", None)
+
+    references = {
+        e.get("{http://www.w3.org/1999/xlink}href", e.get("href", ""))[1:]
+        for e in root.iter()
+        if e.get("{http://www.w3.org/1999/xlink}href", e.get("href", "")).startswith("#")
+    }
+    for group in reversed(list(root.iter(SVG + "g"))):
+        if (set(group.attrib) <= {"id"} and group.get("id") not in references
+                and not any(a.tag == SVG + "defs" for a in group.iterancestors())):
+            parent = group.getparent()
+            index = parent.index(group)
+            parent.remove(group)
+            for child in reversed(list(group)):
+                parent.insert(index, child)
+    return etree.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
+def _svg_png(data, dpi):
+    """Rasterize the actual editable SVG, including its text adjustments."""
+    from PIL import Image
+
+    if not math.isfinite(dpi) or dpi <= 0:
+        raise ValueError("dpi must be positive and finite")
+    renderer = shutil.which("rsvg-convert")
+    if renderer is None:
+        raise RuntimeError("save_editable_figure requires rsvg-convert; see docs/exporting.md")
+    root = etree.fromstring(data, etree.XMLParser(resolve_entities=False, no_network=True))
+    width = root.get("width", "")
+    if not width.endswith("pt"):
+        raise ValueError("Expected a Matplotlib SVG canvas with point dimensions")
+    result = subprocess.run(
+        [renderer, "--background-color", "white", "--width", str(max(1, round(float(width[:-2]) / 72 * dpi)))],
+        input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True,
+    )
+    with Image.open(BytesIO(result.stdout)) as image:
+        buffer = BytesIO()
+        image.save(buffer, format="PNG", dpi=(dpi, dpi))
+        return buffer.getvalue()
+
+
 def _render(fig, *, format, dpi, bbox_inches, outlined=False):
     if format == "svg":
         for label in fig.findobj(Text):
@@ -251,6 +355,32 @@ def save_editable_svg(fig, path, *, dpi=600, bbox_inches="tight", label_replacem
     with _prepared_figure(fig, label_replacements, closed_frames) as working:
         data = _normalize_svg(_render(working, format="svg", dpi=dpi, bbox_inches=bbox_inches))
     return _write(path, data)
+
+
+def save_editable_figure(
+    fig, stem, *, dpi=600, bbox_inches=None, label_replacements=None,
+    closed_frames=True, text_runs=None, text_offsets=None,
+):
+    """Save a compact editable SVG and a PNG rendered from that exact SVG.
+
+    Text options are keyed by the Matplotlib Text artist's gid. text_runs maps
+    to (text, SVG font-property dict) pairs whose concatenation must equal the
+    original label. text_offsets maps to (dx, dy) in SVG user units (points on
+    this canvas); positive dy moves down without moving the artist's box.
+    The input figure is unchanged. Requires the external rsvg-convert program.
+    No outlined fallback is created. See docs/exporting.md for a worked example.
+    """
+    stem = Path(stem)
+    if stem.suffix:
+        raise ValueError("Use a suffix-free output stem, e.g. 'figures/comparison'")
+    with _prepared_figure(fig, label_replacements, closed_frames) as working:
+        svg = _normalize_svg(_render(working, format="svg", dpi=dpi, bbox_inches=bbox_inches))
+        svg = _editable_layout(svg, text_runs, text_offsets)
+        png = _svg_png(svg, dpi)
+    return {
+        "png": _write(stem.with_suffix(".png"), png),
+        "editable_svg": _write(stem.with_name(stem.name + "_editable.svg"), svg),
+    }
 
 
 def save_outlined_svg(fig, path, *, dpi=600, bbox_inches="tight", label_replacements=None, closed_frames=True):

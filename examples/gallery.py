@@ -9,10 +9,11 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.font_manager import FontProperties
 from matplotlib.ticker import MultipleLocator
 import numpy as np
 
-from stylish_figures import COLORS, save_figure, style_context
+from stylish_figures import COLORS, save_editable_figure, save_figure, style_context
 
 
 def bars(output):
@@ -44,32 +45,60 @@ def bars(output):
 
 def parity(output):
     rng = np.random.default_rng(148)
-    fig, axes = plt.subplots(1, 3, figsize=(7.4, 3.3), sharey=True)
-    colors = [COLORS[key] for key in ("blue", "red", "orange", "green")]
+    fig, axes = plt.subplots(1, 3, figsize=(537 / 72, 225 / 72), sharex=True, sharey=True)
+    fig.patch.set_visible(False)
+    colors = [COLORS[key] for key in ("gray", "blue", "red", "green")]
+    font = FontProperties(family="DejaVu Sans", weight="bold", size=10)
+    renderer = fig.canvas.get_renderer()
     handles = {}
-    for panel, ax in enumerate(axes):
+    runs, offsets = {}, {}
+    for panel, (ax, name) in enumerate(zip(axes, ("set A", "set A*", "set A*a"))):
+        ax.patch.set_visible(False)
+        pairs = []
         for metric in (1, 2, 3, 0):
             x = 2.8 + metric * 3.7 + rng.normal(0, 0.4, 8)
             y = x + rng.normal(0.08 * panel, 0.28, len(x))
+            pairs.extend(zip(x, y))
             artist = ax.scatter(
-                x, y, s=22, color=colors[metric], edgecolor="black",
-                linewidths=0.1, alpha=1.0, zorder=2,
+                x, y, s=22, color=colors[metric], edgecolors="none",
+                linewidths=0, alpha=1.0, zorder=3 if metric == 1 else 2,
+                clip_on=False,
             )
             handles[metric] = artist
-        ax.plot([1.5, 17.5], [1.5, 17.5], color="black", linewidth=1.7, zorder=1)
+        ax.plot([1.5, 17.5], [1.5, 17.5], color="black", linewidth=1.7,
+                zorder=1, clip_on=False, solid_capstyle="butt")
         ax.set(xlim=(1.5, 17.5), ylim=(1.5, 17.5))
         ax.set_aspect("equal", adjustable="box")
         ax.set_xticks(np.arange(2, 18, 2))
         ax.set_yticks(np.arange(2, 18, 2))
-        ax.set_title(f"sample {'ABC'[panel]}", pad=7)
-        ax.set_xlabel(r"reference distance ($\AA$)", fontsize=9)
-    axes[0].set_ylabel(r"computed distance ($\AA$)", fontsize=9)
+        name_width = renderer.get_text_width_height_descent(name, font, ismath=False)[0] * 72 / fig.dpi
+        ax.annotate(
+            name, xy=(0.08, 0.87), xycoords="axes fraction",
+            xytext=(name_width / 2 + 3, 0), textcoords="offset points",
+            ha="center", va="center", fontsize=10, gid=f"panel_{panel}",
+            bbox={"boxstyle": "square,pad=0.3", "facecolor": "none",
+                  "edgecolor": "black", "linewidth": 2},
+        )
+        offsets[f"panel_{panel}"] = (0, 1)
+        r = np.corrcoef(np.asarray(pairs).T)[0, 1]
+        ax.annotate(
+            f"r = {r:.3f}", xy=(0.93, 0.084), xycoords="axes fraction",
+            ha="right", va="baseline", fontsize=9, gid=f"correlation_{panel}",
+        )
+        runs[f"correlation_{panel}"] = [
+            ("r", {"font-style": "italic"}), (f" = {r:.3f}", {"font-style": "normal"}),
+        ]
+        ax.set_xlabel("reference distance (\u00c5)", fontsize=9, labelpad=3, ha="center")
+    axes[0].set_ylabel("computed distance (\u00c5)", fontsize=9, labelpad=3)
+    order = (0, 2, 1, 3)
     fig.legend(
-        [handles[i] for i in range(4)], [f"metric {i + 1}" for i in range(4)],
-        loc="upper center", ncol=4, fontsize=8, handletextpad=0.3,
+        [handles[i] for i in order], [f"metric {i + 1}" for i in order],
+        loc="upper left", bbox_to_anchor=(0.0703, 0.97), ncol=2,
+        fontsize=9, handlelength=0.7, handletextpad=0.45, columnspacing=0.2,
+        borderaxespad=0, borderpad=0, labelspacing=0.5,
     )
-    fig.subplots_adjust(left=0.08, right=0.99, bottom=0.17, top=0.80, wspace=0.08)
-    save_figure(fig, output / "parity")
+    fig.subplots_adjust(left=0.0703, right=0.9831, bottom=0.1357, top=0.834, wspace=0.06)
+    save_editable_figure(fig, output / "parity", text_runs=runs, text_offsets=offsets)
     plt.close(fig)
 
 

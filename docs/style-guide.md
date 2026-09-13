@@ -68,8 +68,11 @@ do not stack competing automatic layout adjustments.
 
 ## Plot conventions
 
-**Parity plots:** black equality line; small markers with very thin outlines
-(0.1 pt is a useful starting point). Use opaque markers for small datasets.
+**Parity plots:** black equality line; small markers with **no outlines**.
+Set both `edgecolors="none"` and `linewidths=0`, including legend handles.
+Even a 0.1 pt edge was visibly wrong in the reviewed figure. Use opaque markers
+for small datasets. In the selected example, blue has higher `zorder` so it
+remains in front where categories overlap.
 Dense clouds may benefit from low alpha, chosen explicitly for that dataset.
 Do not use one default alpha for everything. Keep all included observations;
 opacity is a visual choice, not a sampling rule. Report what each point means.
@@ -98,3 +101,40 @@ The standalone file is `src/stylish_figures/styles/default.mplstyle`.
 
 The style file alone does not repair SVG import. Use the exporter described in
 [exporting.md](exporting.md).
+
+## Approved compact parity recipe
+
+The source workflow's final layout was approved on 2026-09-12. The
+[synthetic example](../examples/gallery.py) reproduces the visual conventions,
+not the source data, labels, or scientific results.
+
+| Element | Selected setting |
+| --- | --- |
+| Canvas | 537 x 225 pt, or `(537 / 72, 225 / 72)` inches |
+| Panels | Three equal-aspect panels, shared limits and matching x/y ticks |
+| Margins | left 0.0703, right 0.9831, bottom 0.1357, top 0.834; `wspace=0.06` |
+| Axes | Repeated, horizontally centered 9 pt x labels; one 9 pt y label; label pad 3 pt |
+| Tick labels | 10 pt; 2-unit intervals in this example, not a universal interval |
+| Panel names | Literal strings, 10 pt, centered inside tight unfilled black boxes |
+| Name placement | Axes anchor `(0.08, 0.87)`, equal left insets, square padding 0.3 |
+| Optical centering | Lower name text 1 pt inside the unchanged box; not a whole-box shift |
+| Statistics | 9 pt, lower right at `(0.93, 0.084)`, right aligned; italic `r`, upright `= value` |
+| Legend | Two columns above the first panel, 9 pt, no frame; gray/blue then red/green |
+| Markers | Size 22 pt squared, alpha 1, no edges; blue at zorder 3, other colors at 2 |
+| Equality line | Black, 1.7 pt, behind the points |
+
+The two font sizes are deliberate hierarchy, not accidental export scaling.
+Box padding is a fraction of font size in Matplotlib, not points. The 1 pt
+text offset is an optical adjustment for these short labels and font metrics;
+reassess it for a different font, size, or labels with descenders.
+
+Use one text object for each axis label, including its upright Angstrom symbol.
+Keep each name and its asterisk in one string. Keep `r = value` in one flowing
+object with two font styles, not separate, absolutely positioned labels.
+For a two-column legend Matplotlib fills columns first: the example orders
+handles `[0, 2, 1, 3]` to obtain rows `[0, 1]` and `[2, 3]`.
+
+Sample counts, point definitions, and methods belong in the caption. Three
+decimal places for `r` were chosen for this example; precision must remain
+appropriate for the analysis. A large pooled correlation can coexist with
+within-category discrepancies and does not establish absolute agreement.

@@ -3,6 +3,10 @@
 - This is a small personal plotting reference. Prefer normal Matplotlib APIs.
 - Read docs/style-guide.md and docs/exporting.md before changing defaults.
 - Preserve the saturated palette, bold text, no-grid convention, and compact layouts.
+- Use the selected parity example for borderless points, boxed names, and flowing
+  italic statistics. Keep optical text offsets explicit, not global defaults.
+- Preserve the shared SVG coordinate grid; do not convert px font sizes to pt
+  under an enlarged viewBox. Render the editable preview from the actual SVG.
 - Never include unpublished project data, manuscript figures, paths, or credentials.
 - Do not choose observations or alter statistics to make a visualization look better.
 - Keep native-editor confirmation distinct from XML checks or renderer checks.

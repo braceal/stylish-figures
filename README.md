@@ -19,22 +19,26 @@ python examples/gallery.py
 python -m pytest
 ```
 
+The editable-plus-PNG workflow also requires `rsvg-convert` (provided by
+`librsvg2-bin` on Ubuntu, or `librsvg` with Homebrew).
+
 ```python
 import matplotlib.pyplot as plt
-from stylish_figures import COLORS, save_figure, style_context
+from stylish_figures import COLORS, save_editable_figure, style_context
 
 with style_context():
     fig, ax = plt.subplots(figsize=(4.35, 3.0))
     ax.plot([0, 1, 2], [1.2, 1.8, 1.5], color=COLORS["blue"])
     ax.set_xlabel("time (ps)")
     ax.set_ylabel("distance (\u00c5)")
-    save_figure(fig, "figures/distance")
+    save_editable_figure(fig, "figures/distance", bbox_inches="tight")
     plt.close(fig)
 ```
 
-This creates `distance.png`, `distance_editable.svg`, and
-`distance_outlined.svg`. The exporter works on a copy of the figure; it does
-not select data, change error bars, or modify the original figure.
+This creates `distance_editable.svg` and `distance.png`, with the PNG rendered
+from that exact SVG. The exporter works on a copy of the figure; it does not
+select data, change error bars, or modify the original figure. The older
+`save_figure()` API still creates all three formats, including an outlined SVG.
 
 ## The current defaults
 
@@ -43,7 +47,8 @@ not select data, change error bars, or modify the original figure.
 - No grid lines. Black 2 pt frames and inward ticks on all four sides.
 - Lowercase descriptive labels, with correct scientific symbols and names.
 - Compact panels, clear units, consistent axes, and legends outside data when needed.
-- Editable text as the primary editing format; outlined SVG as the visual fallback.
+- Borderless, opaque scatter markers for small datasets; black parity lines.
+- Editable SVG plus a matching PNG; outlined SVG only as an explicit fallback.
 
 These are starting defaults, not rigid rules for every figure. See the
 [style guide](docs/style-guide.md) for exact values and deliberate exceptions.
@@ -55,9 +60,15 @@ These are starting defaults, not rigid rules for every figure. See the
 - [Example gallery](docs/gallery.md): synthetic data, scripts, PNGs, and both SVG variants.
 - [Validation record](docs/validation.md): automated checks versus actual editor tests.
 
-**Affinity status:** the underlying editable-text approach was confirmed by the
-user on a real figure. The reusable package and synthetic gallery still need
-their own native-editor check. Illustrator has not been separately validated.
+The [parity example](examples/gallery.py) is the current detailed reference:
+9 pt axis labels/legend/statistics, 10 pt ticks and boxed names, compact panels,
+flowing italic `r`, and an explicit 1 pt optical adjustment inside label boxes.
+These figure-specific choices do not change the global 10 pt defaults.
+
+**Affinity status:** the user approved the source workflow's editable parity
+figure after the font-unit, spacing, and centering fixes on 2026-09-12. The
+reusable package and regenerated synthetic gallery still need their own
+native-editor check. Illustrator has not been separately validated.
 An SVG looking correct in a browser is not proof that it will import correctly.
 
 ## Fonts on the editing machine
