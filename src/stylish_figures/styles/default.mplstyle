@@ -37,6 +37,5 @@ patch.linewidth: 1.4
 figure.facecolor: white
 savefig.facecolor: white
 savefig.dpi: 600
-svg.fonttype: none
 pdf.fonttype: 42
 mathtext.fontset: dejavusans
