@@ -40,11 +40,11 @@ def test_writes_png_and_pdf_without_mutating_figure(chart, tmp_path):
     assert plt.get_fignums() == figures
 
 
-def test_png_is_600_dpi_and_nonblank(chart, tmp_path):
+def test_png_is_300_dpi_and_nonblank(chart, tmp_path):
     paths = save_figure(chart[0], tmp_path / "comparison")
     with Image.open(paths["png"]) as image:
-        assert np.allclose(image.info["dpi"], (600, 600), atol=0.5)
-        assert image.width > 1000 and image.height > 1000
+        assert np.allclose(image.info["dpi"], (300, 300), atol=0.5)
+        assert image.width > 1000 and image.height > 700
         pixels = np.asarray(image.convert("RGB"))
     blue = (pixels[:, :, 2] > 200) & (pixels[:, :, 0] < 40) & (pixels[:, :, 1] < 40)
     assert blue.mean() > 0.05

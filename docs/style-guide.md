@@ -100,7 +100,7 @@ a dictionary of rcParam overrides. Apply the style before constructing artists.
 The standalone file is `src/stylish_figures/styles/default.mplstyle`.
 
 Save figures with `save_figure`, described in [exporting.md](exporting.md),
-which writes a 600 dpi PNG and a vector PDF.
+which writes a 300 dpi PNG and a vector PDF.
 
 ## Approved compact parity recipe
 

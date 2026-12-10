@@ -1,4 +1,4 @@
-"""Save a styled figure as a 600 dpi PNG and a vector PDF."""
+"""Save a styled figure as a 300 dpi PNG and a vector PDF."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ def _write(path, data):
     return path
 
 
-def save_figure(fig, stem, *, dpi=600, bbox_inches="tight"):
+def save_figure(fig, stem, *, dpi=300, bbox_inches="tight"):
     """Write ``stem.png`` (raster, ``dpi``) and ``stem.pdf`` (vector, fonts embedded).
 
     Use a suffix-free stem. Both formats render before either file is written.

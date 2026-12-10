@@ -5,7 +5,7 @@
 - Preserve the saturated palette, bold text, no-grid convention, and compact layouts.
 - Use the selected parity example for borderless points, boxed names, and italic
   statistics. Keep figure-specific adjustments explicit, not global defaults.
-- Export with `save_figure`: a 600 dpi PNG and a vector PDF with embedded fonts.
+- Export with `save_figure`: a 300 dpi PNG and a vector PDF with embedded fonts.
 - Never include unpublished project data, manuscript figures, paths, or credentials.
 - Do not choose observations or alter statistics to make a visualization look better.
 - PDF text must stay text (`pdf.fonttype: 42`). Do not rasterize or outline labels.

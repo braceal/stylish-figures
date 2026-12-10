@@ -4,7 +4,7 @@ A fork of David Kastner's reference for scientific figure style
 ([davidkastner/stylish-figures](https://github.com/davidkastner/stylish-figures)).
 The plotting style is unchanged: it comes from the style used in
 quantumAllostery and pyQMMM. This fork drops the editable-SVG workflow built
-for finishing figures in Affinity and instead exports each figure as a 600 dpi
+for finishing figures in Affinity and instead exports each figure as a 300 dpi
 PNG and a vector PDF with embedded fonts.
 
 This is a small Matplotlib package and a set of worked examples, not a new
@@ -35,7 +35,7 @@ with style_context():
     plt.close(fig)
 ```
 
-This creates `distance.png` (600 dpi) and `distance.pdf` (vector, DejaVu Sans
+This creates `distance.png` (300 dpi) and `distance.pdf` (vector, DejaVu Sans
 embedded). The exporter does not select data, change error bars, or modify
 the figure. Pass `bbox_inches=None` to keep a fixed canvas instead of a tight
 crop.
@@ -48,7 +48,7 @@ crop.
 - Lowercase descriptive labels, with correct scientific symbols and names.
 - Compact panels, clear units, consistent axes, and legends outside data when needed.
 - Borderless, opaque scatter markers for small datasets; black parity lines.
-- A 600 dpi PNG for slides and documents plus a vector PDF for print.
+- A 300 dpi PNG for slides and documents plus a vector PDF for print.
 
 These are starting defaults, not rigid rules for every figure. See the
 [style guide](docs/style-guide.md) for exact values and deliberate exceptions.

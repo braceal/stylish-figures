@@ -9,7 +9,7 @@ paths = save_figure(fig, "output/comparison")
 
 | File | Use |
 | --- | --- |
-| `name.png` | 600 dpi raster for slides, documents, READMEs, and quick sharing |
+| `name.png` | 300 dpi raster for slides, documents, READMEs, and quick sharing |
 | `name.pdf` | Vector figure for print and journal submission; scales without blurring |
 
 Both files come from the same Matplotlib figure with `fig.savefig`. Both render
@@ -36,7 +36,7 @@ for example when a journal fixes the column width and the layout has already
 been set with `subplots_adjust`. A global `savefig.bbox` rcParam does not
 override this choice.
 
-The default resolution is 600 dpi. It affects the PNG and any rasterized
+The default resolution is 300 dpi. It affects the PNG and any rasterized
 artists in the PDF; vector paths and text in the PDF are resolution-independent.
 
 ## Labels and symbols
