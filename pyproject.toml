@@ -7,7 +7,7 @@ name = "stylish-figures"
 version = "0.1.0"
 description = "Personal scientific plotting style with PNG and PDF export"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{name = "David W. Kastner"}]
 dependencies = ["matplotlib>=3.6,<4"]
 
