@@ -15,7 +15,7 @@ Two methods evaluated on eight synthetic observations per category. Bars show
 the arithmetic mean; error bars show sample SD (`ddof=1`), not SEM. This example
 checks literal asterisks, bold labels, units, and a closed frame.
 
-[Editable SVG](gallery/bars_editable.svg) | [Outlined SVG](gallery/bars_outlined.svg)
+[PDF](gallery/bars.pdf)
 
 ## Parity panels
 
@@ -27,16 +27,12 @@ the black line is equality. Markers have no edges; blue's higher drawing order
 keeps it in front at overlaps. The two-column legend is outside the data.
 
 This is the selected compact reference: 9 pt axis labels/legend/statistics,
-10 pt ticks and boxed names, repeated centered x labels, and a 1 pt optical
-name adjustment. Each italic `r` and its upright value is a single flowing
-text object. Each correlation pools that panel's 32 synthetic pairs; it is not
-a per-category correlation or a claim of absolute agreement.
+10 pt ticks and boxed names, and repeated centered x labels. Each italic `r`
+and its upright value is a single mathtext label (`$\mathit{r}$ = 0.998`).
+Each correlation pools that panel's 32 synthetic pairs; it is not a
+per-category correlation or a claim of absolute agreement.
 
-The PNG is rasterized from the editable SVG at 600 dpi. The superseded outlined
-parity example was removed; the two other examples still demonstrate optional
-outlined exports. Native import of this regenerated example remains unverified.
-
-[Editable SVG](gallery/parity_editable.svg)
+[PDF](gallery/parity.pdf)
 
 ## Line comparisons
 
@@ -47,4 +43,4 @@ encodings for the two model settings. This example exercises Greek symbols,
 negative tick labels, an external legend, and a fixed canvas. The values are
 illustrative, not computed reaction energies or barrier predictions.
 
-[Editable SVG](gallery/lines_editable.svg) | [Outlined SVG](gallery/lines_outlined.svg)
+[PDF](gallery/lines.pdf)

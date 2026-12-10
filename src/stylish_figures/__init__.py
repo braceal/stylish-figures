@@ -1,10 +1,6 @@
-"""Scientific plotting defaults and Affinity-oriented SVG exports."""
+"""Scientific plotting defaults with PNG and PDF export."""
 
-from .export import save_editable_figure, save_editable_svg, save_figure, save_outlined_svg
-from .fonts import copy_fonts
+from .export import save_figure
 from .style import COLORS, apply_style, style_context
 
-__all__ = [
-    "COLORS", "apply_style", "style_context", "save_figure",
-    "save_editable_figure", "save_editable_svg", "save_outlined_svg", "copy_fonts",
-]
+__all__ = ["COLORS", "apply_style", "style_context", "save_figure"]

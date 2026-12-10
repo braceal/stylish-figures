@@ -23,7 +23,7 @@ makes each panel easier to read. A shared y-axis label is often sufficient.
 Use literal labels such as `sample*` and `sample*a`, not mathtext superscript
 fragments, when the asterisk is part of a name. The font's native asterisk is
 already raised. Genuine exponents are different: preserve their meaning and
-use an appropriate Unicode character or the outlined export when necessary.
+use an appropriate Unicode character or mathtext when necessary.
 
 ## Palette
 
@@ -99,8 +99,8 @@ Prefer `with style_context():` for notebooks and reusable code. Use
 a dictionary of rcParam overrides. Apply the style before constructing artists.
 The standalone file is `src/stylish_figures/styles/default.mplstyle`.
 
-The style file alone does not repair SVG import. Use the exporter described in
-[exporting.md](exporting.md).
+Save figures with `save_figure`, described in [exporting.md](exporting.md),
+which writes a 300 dpi PNG and a vector PDF.
 
 ## Approved compact parity recipe
 
@@ -117,20 +117,17 @@ not the source data, labels, or scientific results.
 | Tick labels | 10 pt; 2-unit intervals in this example, not a universal interval |
 | Panel names | Literal strings, 10 pt, centered inside tight unfilled black boxes |
 | Name placement | Axes anchor `(0.08, 0.87)`, equal left insets, square padding 0.3 |
-| Optical centering | Lower name text 1 pt inside the unchanged box; not a whole-box shift |
 | Statistics | 9 pt, lower right at `(0.93, 0.084)`, right aligned; italic `r`, upright `= value` |
 | Legend | Two columns above the first panel, 9 pt, no frame; gray/blue then red/green |
 | Markers | Size 22 pt squared, alpha 1, no edges; blue at zorder 3, other colors at 2 |
 | Equality line | Black, 1.7 pt, behind the points |
 
 The two font sizes are deliberate hierarchy, not accidental export scaling.
-Box padding is a fraction of font size in Matplotlib, not points. The 1 pt
-text offset is an optical adjustment for these short labels and font metrics;
-reassess it for a different font, size, or labels with descenders.
+Box padding is a fraction of font size in Matplotlib, not points.
 
 Use one text object for each axis label, including its upright Angstrom symbol.
-Keep each name and its asterisk in one string. Keep `r = value` in one flowing
-object with two font styles, not separate, absolutely positioned labels.
+Keep each name and its asterisk in one string. Keep `r = value` in one text
+object (`r"$\mathit{r}$ = 0.987"`), not separate, absolutely positioned labels.
 For a two-column legend Matplotlib fills columns first: the example orders
 handles `[0, 2, 1, 3]` to obtain rows `[0, 1]` and `[2, 3]`.
 

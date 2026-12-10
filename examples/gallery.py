@@ -13,7 +13,7 @@ from matplotlib.font_manager import FontProperties
 from matplotlib.ticker import MultipleLocator
 import numpy as np
 
-from stylish_figures import COLORS, save_editable_figure, save_figure, style_context
+from stylish_figures import COLORS, save_figure, style_context
 
 
 def bars(output):
@@ -51,7 +51,6 @@ def parity(output):
     font = FontProperties(family="DejaVu Sans", weight="bold", size=10)
     renderer = fig.canvas.get_renderer()
     handles = {}
-    runs, offsets = {}, {}
     for panel, (ax, name) in enumerate(zip(axes, ("set A", "set A*", "set A*a"))):
         ax.patch.set_visible(False)
         pairs = []
@@ -75,19 +74,16 @@ def parity(output):
         ax.annotate(
             name, xy=(0.08, 0.87), xycoords="axes fraction",
             xytext=(name_width / 2 + 3, 0), textcoords="offset points",
-            ha="center", va="center", fontsize=10, gid=f"panel_{panel}",
+            ha="center", va="center", fontsize=10,
             bbox={"boxstyle": "square,pad=0.3", "facecolor": "none",
                   "edgecolor": "black", "linewidth": 2},
         )
-        offsets[f"panel_{panel}"] = (0, 1)
         r = np.corrcoef(np.asarray(pairs).T)[0, 1]
+        # One text object: italic r (bold italic under the style), upright value.
         ax.annotate(
-            f"r = {r:.3f}", xy=(0.93, 0.084), xycoords="axes fraction",
-            ha="right", va="baseline", fontsize=9, gid=f"correlation_{panel}",
+            rf"$\mathit{{r}}$ = {r:.3f}", xy=(0.93, 0.084), xycoords="axes fraction",
+            ha="right", va="baseline", fontsize=9,
         )
-        runs[f"correlation_{panel}"] = [
-            ("r", {"font-style": "italic"}), (f" = {r:.3f}", {"font-style": "normal"}),
-        ]
         ax.set_xlabel("reference distance (\u00c5)", fontsize=9, labelpad=3, ha="center")
     axes[0].set_ylabel("computed distance (\u00c5)", fontsize=9, labelpad=3)
     order = (0, 2, 1, 3)
@@ -98,7 +94,7 @@ def parity(output):
         borderaxespad=0, borderpad=0, labelspacing=0.5,
     )
     fig.subplots_adjust(left=0.0703, right=0.9831, bottom=0.1357, top=0.834, wspace=0.06)
-    save_editable_figure(fig, output / "parity", text_runs=runs, text_offsets=offsets)
+    save_figure(fig, output / "parity", bbox_inches=None)
     plt.close(fig)
 
 
