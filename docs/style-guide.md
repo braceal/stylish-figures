@@ -66,6 +66,19 @@ above or below the panels is often better than placing it over the data.
 Use `subplots_adjust` for explicit layouts or a layout engine consistently;
 do not stack competing automatic layout adjustments.
 
+When panels are stacked vertically, line up their y-axis labels. Each label
+otherwise sits just past its own tick labels, so `3.25` and `3.5`, or `0.03`
+and `2.2`, leave the labels at different distances from the axes. Align each
+column after the ticks and labels are final:
+
+```python
+for col in range(axes.shape[1]):
+    fig.align_ylabels(axes[:, col])
+```
+
+`fig.align_labels()` aligns both x and y labels across the whole figure. A
+single panel, or a row sharing one y label, needs neither.
+
 ## Plot conventions
 
 **Parity plots:** black equality line; small markers with **no outlines**.
