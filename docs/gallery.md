@@ -40,7 +40,7 @@ per-category correlation or a claim of absolute agreement.
 
 Two synthetic energy profiles per panel, with open/dashed and filled/solid
 encodings for the two model settings. This example exercises Greek symbols,
-negative tick labels, an external legend, and a fixed canvas. The values are
+negative tick labels, an external legend, and a fixed canvas. Its legend entries begin with a lowercase mathtext omega, the case of which carries meaning, so sentence case does not apply to them. The values are
 illustrative, not computed reaction energies or barrier predictions.
 
 [PDF](gallery/lines.pdf)
