@@ -12,8 +12,20 @@ it does not claim every historical plot used exactly these settings.
 | Tick labels | 10 pt, bold |
 | Axis labels and panel titles | 10 pt, bold |
 | Legends | 9 pt; 7-9 pt where space is genuinely limited |
-| Descriptive words | Lowercase, e.g. `relative energy` or `probability density` |
+| Descriptive words | Sentence case: capitalise the first letter only, e.g. `Relative energy` or `Probability density` |
 | Scientific names and symbols | Preserve correct case, primes, and units |
+
+Capitalise the first letter of every axis label, colour-bar label, panel
+title and legend entry. Leave the rest lowercase unless it is a proper noun,
+a scientific name, or a symbol whose case carries meaning: `Relative energy`,
+`Distance to Cys124`, `pH`, `Score of the newest substitution`. Sentence case
+reads as a deliberate choice where all-lowercase reads as an oversight, and
+it leaves genuine proper nouns visibly distinct.
+
+This governs descriptive text, not data. A literal name keeps the case it
+really has: the `sample*` and `sample*a` tick labels below are the names of
+the samples, so they stay lowercase, as would a gene, a residue code or a
+file name.
 
 Keep labels concise. Put sample sizes, sampling methods, and detailed analysis
 definitions in the figure caption rather than across the plotting area. Use

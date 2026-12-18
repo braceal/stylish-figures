@@ -23,8 +23,8 @@ def bars(output):
     fig, ax = plt.subplots(figsize=(4.35, 3.0))
     x, width = np.arange(3), 0.30
     for values, offset, color, label in (
-        (a, -width / 2, COLORS["blue"], "method A"),
-        (b, width / 2, COLORS["red"], "method B"),
+        (a, -width / 2, COLORS["blue"], "Method A"),
+        (b, width / 2, COLORS["red"], "Method B"),
     ):
         ax.bar(
             x + offset, values.mean(axis=0), width=width,
@@ -36,7 +36,7 @@ def bars(output):
     ax.set_ylim(0, 3.6)
     ax.yaxis.set_major_locator(MultipleLocator(1))
     ax.yaxis.set_minor_locator(MultipleLocator(0.5))
-    ax.set_ylabel(r"distance ($\AA$)")
+    ax.set_ylabel(r"Distance ($\AA$)")
     fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=2)
     fig.subplots_adjust(left=0.17, right=0.985, bottom=0.25, top=0.97)
     save_figure(fig, output / "bars")
@@ -51,7 +51,7 @@ def parity(output):
     font = FontProperties(family="DejaVu Sans", weight="bold", size=10)
     renderer = fig.canvas.get_renderer()
     handles = {}
-    for panel, (ax, name) in enumerate(zip(axes, ("set A", "set A*", "set A*a"))):
+    for panel, (ax, name) in enumerate(zip(axes, ("Set A", "Set A*", "Set A*a"))):
         ax.patch.set_visible(False)
         pairs = []
         for metric in (1, 2, 3, 0):
@@ -84,11 +84,11 @@ def parity(output):
             rf"$\mathit{{r}}$ = {r:.3f}", xy=(0.93, 0.084), xycoords="axes fraction",
             ha="right", va="baseline", fontsize=9,
         )
-        ax.set_xlabel("reference distance (\u00c5)", fontsize=9, labelpad=3, ha="center")
-    axes[0].set_ylabel("computed distance (\u00c5)", fontsize=9, labelpad=3)
+        ax.set_xlabel("Reference distance (\u00c5)", fontsize=9, labelpad=3, ha="center")
+    axes[0].set_ylabel("Computed distance (\u00c5)", fontsize=9, labelpad=3)
     order = (0, 2, 1, 3)
     fig.legend(
-        [handles[i] for i in order], [f"metric {i + 1}" for i in order],
+        [handles[i] for i in order], [f"Metric {i + 1}" for i in order],
         loc="upper left", bbox_to_anchor=(0.0703, 0.97), ncol=2,
         fontsize=9, handlelength=0.7, handletextpad=0.45, columnspacing=0.2,
         borderaxespad=0, borderpad=0, labelspacing=0.5,
@@ -115,9 +115,9 @@ def lines(output):
         ax.set_xlim(-0.35, 4.35)
         ax.set_ylim(-5, 12)
         ax.yaxis.set_major_locator(MultipleLocator(5))
-        ax.set_title(f"condition {'AB'[panel]}", pad=7)
-        ax.set_xlabel("coordinate")
-    axes[0].set_ylabel(r"relative $\Delta G$ (kcal/mol)")
+        ax.set_title(f"Condition {'AB'[panel]}", pad=7)
+        ax.set_xlabel("Coordinate")
+    axes[0].set_ylabel(r"Relative $\Delta G$ (kcal/mol)")
     fig.legend(
         *axes[0].get_legend_handles_labels(), loc="lower center",
         bbox_to_anchor=(0.57, 0.02), ncol=2, fontsize=8,

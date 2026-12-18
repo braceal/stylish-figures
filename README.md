@@ -29,8 +29,8 @@ from stylish_figures import COLORS, save_figure, style_context
 with style_context():
     fig, ax = plt.subplots(figsize=(4.35, 3.0))
     ax.plot([0, 1, 2], [1.2, 1.8, 1.5], color=COLORS["blue"])
-    ax.set_xlabel("time (ps)")
-    ax.set_ylabel("distance (Å)")
+    ax.set_xlabel("Time (ps)")
+    ax.set_ylabel("Distance (Å)")
     save_figure(fig, "figures/distance")
     plt.close(fig)
 ```
@@ -45,7 +45,7 @@ crop.
 - Bold DejaVu Sans, normally 10 pt, including ticks and axis labels.
 - Saturated blue, red, orange, and green; black or restrained gray when useful.
 - No grid lines. Black 2 pt frames and inward ticks on all four sides.
-- Lowercase descriptive labels, with correct scientific symbols and names.
+- Sentence-case labels, with correct scientific symbols and names.
 - Compact panels, clear units, consistent axes, and legends outside data when needed.
 - Borderless, opaque scatter markers for small datasets; black parity lines.
 - A 300 dpi PNG for slides and documents plus a vector PDF for print.
