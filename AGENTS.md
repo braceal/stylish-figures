@@ -6,7 +6,7 @@
 - Use the selected parity example for borderless points, boxed names, and italic
   statistics. Keep figure-specific adjustments explicit, not global defaults.
 - Align y-axis labels of vertically stacked panels with `fig.align_ylabels`.
-- Export with `save_figure`: a 300 dpi PNG and a vector PDF with embedded fonts.
+- Export with `save_figure`: a 600 dpi PNG and a vector PDF with embedded fonts.
 - Never include unpublished project data, manuscript figures, paths, or credentials.
 - Do not choose observations or alter statistics to make a visualization look better.
 - PDF text must stay text (`pdf.fonttype: 42`). Do not rasterize or outline labels.
