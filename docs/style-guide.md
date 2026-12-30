@@ -53,6 +53,44 @@ Keep the same category-to-color mapping across panels and related figures.
 Where necessary, reinforce color with open/filled markers or line styles.
 Do not automatically assign every available color to a small plot.
 
+### Ordered series
+
+Some categories sit on a scale rather than beside each other: model size,
+concentration, dose, temperature, time point, training step. Scaling-law
+figures are the common case. Give those a single hue ordered by lightness,
+from `ordered_colors`, rather than the categorical palette above.
+
+```python
+for size, color in zip(sizes, ordered_colors(len(sizes))):
+    ax.plot(x, y[size], color=color, label=size)
+```
+
+Four saturated hues say the categories differ in kind, and invite the reader
+to look for a meaning in blue-versus-red that is not there. One hue ordered by
+lightness says what is true: same measurement, different point on a scale. The
+reader can then rank the lines without consulting the legend.
+
+Four rules follow from that, and the last two matter more than they look:
+
+- **Darkest for the largest or last category.** Weight tracks magnitude.
+- **Keep every line solid.** A dashed line reads as a different *kind* of
+  series, a reference or an earlier study, so dashing one member of an ordered
+  set implies it is not one of the set. Separate by lightness instead.
+- **Space the ramp by what overlaps, not evenly.** `ordered_colors` samples
+  evenly, which is the right default. When two series run on top of each other
+  and a third sits well away from both, widen the gap between the overlapping
+  pair at the expense of the other. Equal spacing is not the goal; telling the
+  lines apart is.
+- **Order depth by the ramp,** so the darker line covers the lighter one where
+  they coincide. A light line drawn over a dark one leaves what looks like a
+  gap in the dark curve, as if data were missing; the reverse reads as one
+  line passing behind another. Pass `zorder` explicitly; it is a tiebreaker
+  for contested pixels, not an encoding a reader can decode, so do not explain
+  it in the caption.
+
+Beyond five series the steps grow too fine to tell apart. Split the figure, or
+label the lines directly and drop the legend.
+
 ## Frames and ticks
 
 - No grid lines, including faint grids inherited from another style.
@@ -109,7 +147,9 @@ confidence intervals are not interchangeable. Do not add individual points
 unless they improve the intended comparison.
 
 **Line plots:** use approximately 2 pt lines, with direct, stable category
-colors. Explain dashed lines and reference lines in the caption. Do not add
+colors; for categories with an inherent order, see [Ordered
+series](#ordered-series). Explain dashed lines and reference lines in the
+caption. Do not add
 decorative diagonal hatching or extra lines that resemble error bars.
 
 **Statistics:** choose appropriate precision and meaningful ranges. Correlation

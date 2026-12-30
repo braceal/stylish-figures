@@ -44,6 +44,8 @@ crop.
 
 - Bold DejaVu Sans, normally 10 pt, including ticks and axis labels.
 - Saturated blue, red, orange, and green; black or restrained gray when useful.
+- One hue ordered by lightness, from `ordered_colors`, when the categories
+  themselves are ordered: model size, dose, time point.
 - No grid lines. Black 2 pt frames and inward ticks on all four sides.
 - Sentence-case labels, with correct scientific symbols and names.
 - Compact panels, clear units, consistent axes, and legends outside data when needed.
