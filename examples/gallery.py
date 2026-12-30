@@ -13,7 +13,7 @@ from matplotlib.font_manager import FontProperties
 from matplotlib.ticker import MultipleLocator
 import numpy as np
 
-from stylish_figures import COLORS, save_figure, style_context
+from stylish_figures import COLORS, ordered_colors, save_figure, style_context
 
 
 def bars(output):
@@ -127,12 +127,43 @@ def lines(output):
     plt.close(fig)
 
 
+def scaling(output):
+    """Four model sizes on one ramp: an ordered series, not four categories."""
+    rng = np.random.default_rng(11)
+    tokens = np.logspace(0, 2, 40)
+    sizes = ["70M", "160M", "410M", "1.4B"]
+    # The middle two sit close together on purpose: the pair a reader has
+    # to separate is the pair the ramp has to spend its contrast on.
+    floors, scales = [1.72, 1.46, 1.41, 1.12], [2.3, 2.0, 1.95, 1.7]
+    fig, ax = plt.subplots(figsize=(4.35, 3.0))
+    colors = ordered_colors(len(sizes))
+    for depth, (size, floor, scale, color) in enumerate(
+        zip(sizes, floors, scales, colors)
+    ):
+        loss = floor + scale * tokens ** -0.34 + rng.normal(0, 0.004, tokens.size)
+        # Depth follows the ramp, so the darker line is the one that stays
+        # whole where two curves coincide.
+        ax.plot(tokens, loss, color=color, linewidth=2.2, zorder=2 + depth,
+                label=size)
+    ax.set_xscale("log")
+    ax.set_xlim(1, 100)
+    ax.set_ylim(1, 4.2)
+    ax.yaxis.set_major_locator(MultipleLocator(1))
+    ax.yaxis.set_minor_locator(MultipleLocator(0.5))
+    ax.set_xlabel("Training tokens (B)")
+    ax.set_ylabel("Validation loss")
+    ax.legend(title="Parameters", fontsize=9, title_fontsize=9)
+    fig.tight_layout()
+    save_figure(fig, output / "scaling")
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path(__file__).parent / "output")
     args = parser.parse_args()
     with style_context():
-        for plot in (bars, parity, lines):
+        for plot in (bars, parity, lines, scaling):
             plot(args.output)
     print(args.output.resolve())
 
