@@ -44,3 +44,17 @@ negative tick labels, an external legend, and a fixed canvas. Its legend entries
 illustrative, not computed reaction energies or barrier predictions.
 
 [PDF](gallery/lines.pdf)
+
+## Scaling curves
+
+![Scaling curves](gallery/scaling.png)
+
+Four synthetic model sizes, coloured by `ordered_colors(4)`. The categories
+are a scale rather than four kinds, so they take one hue ordered by lightness
+and the reader can rank the curves without the legend. Every line is solid: a
+dashed member of an ordered set reads as a reference rather than one of the
+set. Depth follows the ramp, so where the 160M and 410M curves cross, the
+darker one stays whole instead of showing a gap where the lighter line
+crosses it. The losses are illustrative and are not measurements of any model.
+
+[PDF](gallery/scaling.pdf)
